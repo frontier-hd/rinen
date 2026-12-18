@@ -1,4 +1,52 @@
 // 理念経営研究会 — interactions: header state, mobile nav, FAQ accordion, scroll reveal
+// Schedule cards are rendered from schedule.json (synced from Salesforce via the schedule sheet).
+// If the JSON cannot be loaded, the static cards in the HTML remain as fallback.
+(function () {
+  var list = document.getElementById('scheduleList');
+  if (!list) return;
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+  var render = function (items) {
+    if (!items || !items.length) return;
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var nextMarked = false;
+    var html = items.map(function (ev) {
+      var d = new Date(ev.date + 'T00:00:00+09:00');
+      var past = d < today;
+      var badge = '';
+      if (past) badge = '<span class="event-badge done">開催済み</span>';
+      else if (!nextMarked) { badge = '<span class="event-badge next">次回開催</span>'; nextMarked = true; }
+      var round = ev.kai ? esc(ev.kai) + ' 理念経営研究会' : '理念経営研究会';
+      var body = '<p class="event-round">' + round + '</p>';
+      body += '<p class="event-time">' + esc(ev.dateLabel || '') + ' ' + esc(ev.start || '') + '〜' + esc(ev.end || '') + (ev.place ? '／' + esc(ev.place) : '') + '</p>';
+      if (ev.speaker && ev.speaker.company) {
+        body += '<p class="event-speaker-label">ゲストスピーカー</p>';
+        body += '<h3 class="event-speaker">' + esc(ev.speaker.company) + '　' + esc(ev.speaker.name) + ' ' + esc(ev.speaker.title) + '</h3>';
+        if (ev.speaker.photo) body += '<img class="event-photo" src="' + esc(ev.speaker.photo) + '" alt="' + esc(ev.speaker.name) + '">';
+        if (ev.speaker.profile && ev.speaker.profile.length) {
+          body += '<dl class="event-facts">' + ev.speaker.profile.map(function (line) {
+            var i = line.indexOf('：');
+            if (i < 0) return '<div><dd>' + esc(line) + '</dd></div>';
+            return '<div><dt>' + esc(line.slice(0, i)) + '</dt><dd>' + esc(line.slice(i + 1)) + '</dd></div>';
+          }).join('') + '</dl>';
+        }
+      }
+      if (ev.fee) body += '<p class="event-fee">参加費 ' + Number(ev.fee).toLocaleString('ja-JP') + '円</p>';
+      return '<article class="event-card reveal visible"><div class="event-date"><span class="event-date-y">' +
+        esc(ev.date.slice(0, 4)) + '</span><span class="event-date-md">' + esc(ev.date.slice(5, 7) + '.' + ev.date.slice(8, 10)) +
+        '</span>' + badge + '</div><div class="event-body">' + body + '</div></article>';
+    }).join('');
+    list.innerHTML = html;
+  };
+  var load = function (url) { return fetch(url, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
+  load('schedule.json').then(render).catch(function () {
+    load('https://frontier-hd.github.io/rinen/schedule.json').then(render).catch(function () { /* keep static fallback */ });
+  });
+})();
+
 (function () {
   var header = document.getElementById('siteHeader');
   var onScroll = function () {
