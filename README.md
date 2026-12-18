@@ -10,6 +10,7 @@
 
 ## 公開先
 
+- GitHub Pages（公開中）: https://frontier-hd.github.io/rinen/
 - Wix（公開中）: https://headless-moyrwdojkxq-info3074062-140b.wix-site-host.com
 - 画像は元のサイト（frontier-hd.com）のURLをそのまま参照しています。
 
