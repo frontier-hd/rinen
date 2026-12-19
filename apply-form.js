@@ -59,7 +59,7 @@ var RINEN_APPLY_CONFIG = {
     var opt = select.options[select.selectedIndex];
     var payload = {
       sessionDate: select.value,
-      sessionLabel: opt ? (opt.getAttribute("data-kai") || "") + " " + opt.textContent : "",
+      sessionLabel: opt ? opt.textContent : "",
       company: form.company.value.trim(),
       name: form.name.value.trim(),
       title: form.title.value.trim(),
