@@ -329,3 +329,14 @@ a{color:inherit;text-decoration:none}
 }
 .raf-submit:disabled { opacity: 0.5; cursor: wait; }
 .raf-status { min-height: 1.5em; margin: 0; }
+/* 参加希望回（複数選択チェックボックス） */
+.raf-field .raf-label { font-weight: 600; font-size: 0.95rem; }
+.raf-hint { margin: 0; font-size: 0.85rem; color: #5a6472; }
+.raf-session-list { display: grid; gap: 8px; }
+.raf-field label.raf-session-item {
+  display: flex; gap: 8px; align-items: flex-start; cursor: pointer;
+  border: 1px solid #c9c2b2; border-radius: 8px; padding: 10px 12px;
+  font-weight: 400; background: #fff;
+}
+.raf-session-item input { margin-top: 3px; }
+.raf-session-loading { margin: 0; font-size: 0.9rem; color: #5a6472; }

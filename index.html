@@ -261,10 +261,11 @@
       </div>
       <form id="rinenApplyForm" class="rinen-apply-form" novalidate>
         <div class="raf-field">
-          <label for="raf-session">参加希望回 <span class="raf-required">必須</span></label>
-          <select id="raf-session" name="sessionId" required>
-            <option value="">読み込み中…</option>
-          </select>
+          <span class="raf-label">参加希望回 <span class="raf-required">必須</span></span>
+          <p class="raf-hint">複数選択できます。参加をご希望の回すべてにチェックを入れてください。</p>
+          <div id="raf-sessionList" class="raf-session-list">
+            <p class="raf-session-loading">読み込み中…</p>
+          </div>
         </div>
         <div class="raf-field">
           <label for="raf-company">会社名 <span class="raf-required">必須</span></label>
