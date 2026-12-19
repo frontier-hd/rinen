@@ -10,15 +10,20 @@
     });
   };
   var render = function (items) {
-    if (!items || !items.length) return;
+    if (!items) return;
     var today = new Date(); today.setHours(0, 0, 0, 0);
+    // 過去のイベントは表示しない（当日は表示し、翌日から外す）
+    items = items.filter(function (ev) {
+      return new Date(ev.date + 'T00:00:00+09:00') >= today;
+    });
+    if (!items.length) {
+      list.innerHTML = '<p class="event-empty">次回の開催日程は決まり次第お知らせします。</p>';
+      return;
+    }
     var nextMarked = false;
     var html = items.map(function (ev) {
-      var d = new Date(ev.date + 'T00:00:00+09:00');
-      var past = d < today;
       var badge = '';
-      if (past) badge = '<span class="event-badge done">開催済み</span>';
-      else if (!nextMarked) { badge = '<span class="event-badge next">次回開催</span>'; nextMarked = true; }
+      if (!nextMarked) { badge = '<span class="event-badge next">次回開催</span>'; nextMarked = true; }
       var round = ev.kai ? esc(ev.kai) + ' 理念経営研究会' : '理念経営研究会';
       var body = '<p class="event-round">' + round + '</p>';
       body += '<p class="event-time">' + esc(ev.dateLabel || '') + ' ' + esc(ev.start || '') + '〜' + esc(ev.end || '') + (ev.place ? '／' + esc(ev.place) : '') + '</p>';
