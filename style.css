@@ -286,3 +286,45 @@ a{color:inherit;text-decoration:none}
   .reveal{opacity:1;transform:none;transition:none}
   html{scroll-behavior:auto}
 }
+
+/* 理念経営研究会 申込フォーム（フェーズ2）— site/style.css へ追加する分 */
+.rinen-apply-form {
+  background: #fff;
+  border: 1px solid #e3ddcf;
+  border-radius: 12px;
+  padding: 28px;
+  display: grid;
+  gap: 18px;
+}
+.raf-field { display: grid; gap: 6px; }
+.raf-field label { font-weight: 600; font-size: 0.95rem; }
+.raf-required {
+  color: #b03a2e; font-size: 0.75rem; font-weight: 700;
+  border: 1px solid currentColor; border-radius: 4px; padding: 0 4px;
+  margin-left: 4px; vertical-align: middle;
+}
+.raf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 640px) { .raf-row { grid-template-columns: 1fr; } }
+.rinen-apply-form input[type="text"],
+.rinen-apply-form input[type="email"],
+.rinen-apply-form input[type="tel"],
+.rinen-apply-form select,
+.rinen-apply-form textarea {
+  font: inherit; padding: 10px 12px;
+  border: 1px solid #c9c2b2; border-radius: 8px; background: #fff;
+  width: 100%; box-sizing: border-box;
+}
+.rinen-apply-form input:focus,
+.rinen-apply-form select:focus,
+.rinen-apply-form textarea:focus {
+  outline: 2px solid #1d3557; outline-offset: 1px;
+}
+.raf-honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.raf-agree label { font-weight: 400; display: flex; gap: 8px; align-items: center; }
+.raf-submit {
+  font: inherit; font-weight: 700; cursor: pointer;
+  background: #1d3557; color: #fff; border: none; border-radius: 8px;
+  padding: 14px 28px; justify-self: start;
+}
+.raf-submit:disabled { opacity: 0.5; cursor: wait; }
+.raf-status { min-height: 1.5em; margin: 0; }

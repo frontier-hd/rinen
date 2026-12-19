@@ -277,9 +277,63 @@
         <h2 class="section-title">お申し込みフォーム</h2>
         <p class="apply-lead">参加をご希望の方は、以下のフォームよりお申し込みください。</p>
       </div>
-      <div class="apply-form reveal">
-        <iframe src="https://smoothcontact.jp/front/output/v6zxomp97ex6by1pbrkgd8k4vycedm4x?bdsite=1" title="理念経営研究会 お申し込みフォーム" loading="lazy"></iframe>
-      </div>
+      <form id="rinenApplyForm" class="rinen-apply-form" novalidate>
+        <div class="raf-field">
+          <label for="raf-session">参加希望回 <span class="raf-required">必須</span></label>
+          <select id="raf-session" name="sessionId" required>
+            <option value="">読み込み中…</option>
+          </select>
+        </div>
+        <div class="raf-field">
+          <label for="raf-company">会社名 <span class="raf-required">必須</span></label>
+          <input id="raf-company" name="company" type="text" autocomplete="organization" required>
+        </div>
+        <div class="raf-row">
+          <div class="raf-field">
+            <label for="raf-name">氏名 <span class="raf-required">必須</span></label>
+            <input id="raf-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="raf-field">
+            <label for="raf-title">役職</label>
+            <input id="raf-title" name="title" type="text" autocomplete="organization-title">
+          </div>
+        </div>
+        <div class="raf-row">
+          <div class="raf-field">
+            <label for="raf-email">メールアドレス <span class="raf-required">必須</span></label>
+            <input id="raf-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="raf-field">
+            <label for="raf-phone">電話番号 <span class="raf-required">必須</span></label>
+            <input id="raf-phone" name="phone" type="tel" autocomplete="tel" required>
+          </div>
+        </div>
+        <div class="raf-field">
+          <label for="raf-count">参加人数 <span class="raf-required">必須</span></label>
+          <select id="raf-count" name="count" required>
+            <option value="1">1名</option>
+            <option value="2">2名</option>
+            <option value="3">3名</option>
+            <option value="4">4名</option>
+          </select>
+        </div>
+        <div class="raf-field">
+          <label for="raf-note">参加のきっかけ・ご質問など</label>
+          <textarea id="raf-note" name="note" rows="4"></textarea>
+        </div>
+        <!-- ハニーポット（人間には見えない。自動送信対策） -->
+        <div class="raf-honeypot" aria-hidden="true">
+          <label>ウェブサイト<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <div class="raf-field raf-agree">
+          <label>
+            <input name="agree" type="checkbox" required>
+            個人情報の取扱いに同意します <span class="raf-required">必須</span>
+          </label>
+        </div>
+        <button type="submit" class="raf-submit">申し込む</button>
+        <p id="rinenApplyStatus" class="raf-status" role="status"></p>
+      </form>
     </div>
   </section>
 
@@ -293,5 +347,6 @@
 </footer>
 
 <script src="script.js"></script>
+<script src="apply-form.js"></script>
 </body>
 </html>
