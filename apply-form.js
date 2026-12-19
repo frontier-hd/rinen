@@ -2,6 +2,8 @@
 // 送信先: 理念経営研究会 申込受付 GAS ウェブアプリ（doPost で受付キューへ追記）
 // 参加希望回は複数選択可（2026-12-19）: チェックした開催回を sessionDates /
 // sessionLabels の配列で送り、GAS 側が開催回ごとにキューへ1行ずつ追記する。
+// 特別選択肢（2026-12-19追加）: 「これ以降の会の案内を希望する」「質問・問い合わせ等」は
+// specialOptions（"guide" / "inquiry"）の配列で送る。特別選択肢のみの送信も可。
 var RINEN_APPLY_CONFIG = {
   // ★ GAS ウェブアプリ URL（デプロイ差し替え時はここだけ変更）
   gasUrl: "https://script.google.com/macros/s/AKfycbzZPE5eAHXXFxe56rhKUWPKoJUJUtRDW_m7p1Sh9jTTpR_KnZtDNJdTIzALW1y5QcBi/exec",
@@ -24,8 +26,8 @@ var RINEN_APPLY_CONFIG = {
       return new Date(ev.date + "T00:00:00+09:00") >= today;
     });
     if (!future.length) {
+      // 開催回が無くても特別選択肢（案内希望・問い合わせ）は送信できるため、送信は無効化しない
       listEl.innerHTML = '<p class="raf-session-loading">現在受付中の回はありません</p>';
-      submitBtn.disabled = true;
       return;
     }
     labelsByDate = {};
@@ -59,13 +61,16 @@ var RINEN_APPLY_CONFIG = {
     if (form.website.value) return; // ハニーポット
     var checked = Array.prototype.slice.call(
       form.querySelectorAll("input[name=sessionDates]:checked"));
-    if (!checked.length) {
-      statusEl.textContent = "参加希望回を1つ以上選択してください。";
+    var specials = Array.prototype.slice.call(
+      form.querySelectorAll("input[name=specialOptions]:checked"));
+    if (!checked.length && !specials.length) {
+      statusEl.textContent = "参加希望回、または「これ以降の会の案内を希望する」「質問・問い合わせ等」から1つ以上選択してください。";
       return;
     }
     var payload = {
       sessionDates: checked.map(function (c) { return c.value; }),
       sessionLabels: checked.map(function (c) { return labelsByDate[c.value] || ""; }),
+      specialOptions: specials.map(function (c) { return c.value; }),
       company: form.company.value.trim(),
       name: form.name.value.trim(),
       title: form.title.value.trim(),
