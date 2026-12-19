@@ -321,6 +321,7 @@ a{color:inherit;text-decoration:none}
 }
 .raf-honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .raf-agree label { font-weight: 400; display: flex; gap: 8px; align-items: center; }
+.raf-agree a { color: #1d3557; text-decoration: underline; }
 .raf-submit {
   font: inherit; font-weight: 700; cursor: pointer;
   background: #1d3557; color: #fff; border: none; border-radius: 8px;
